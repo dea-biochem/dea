@@ -91,4 +91,12 @@ document.querySelectorAll('#list a[href^="https://discord.gg/"]').forEach(a=>{
 const p=document.createElement('p');p.className='role';p.textContent='Loading members…';a.parentNode.before(p);
 const load=()=>fetch('https://discord.com/api/v10/invites/'+a.href.split('/').pop()+'?with_counts=true').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>p.textContent='🟢 '+d.approximate_presence_count.toLocaleString()+' online · ⚪ '+d.approximate_member_count.toLocaleString()+' members').catch(()=>p.textContent='Member count unavailable');
 load();setInterval(load,60000)});
+</script><div id="music" style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div id="yt"></div><button class="btn" id="mb" hidden>■ Stop music</button></div>
+<script>
+(()=>{const T=[['uIS6H-JxOXE',0],['x47TgeRJtH0',157],['u9n7Cw-4_HQ',44,97]];
+let n=0;try{n=(+localStorage.getItem('track')||0)%T.length;localStorage.setItem('track',(n+1)%T.length)}catch(e){}
+const [id,start,end]=T[n];
+const play=()=>{yt.innerHTML=`<iframe width="200" height="200" style="border:0;border-radius:14px" allow="autoplay; encrypted-media" title="Music player" src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&start=${start}${end?'&end='+end:''}"></iframe>`;mb.textContent='■ Stop music'};
+document.getElementById('enter').addEventListener('click',()=>{mb.hidden=false;play()});
+mb.onclick=()=>{if(yt.firstChild){yt.innerHTML='';mb.textContent='♪ Play music'}else play()}})();
 </script></body></html>
