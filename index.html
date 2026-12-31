@@ -57,6 +57,11 @@ h2,#contact>p,#servers h2{color:#fff}
 @keyframes eq{from{transform:scaleY(.25)}}#mb.off{filter:grayscale(.7);box-shadow:none}#mb.off i{animation:none;transform:scaleY(.2)}
 .rv{opacity:0;translate:0 40px;transition:opacity .7s ease,translate .7s ease}.rv.in{opacity:1;translate:0 0}
 #servers .card,#feedback .card,#contact .card{background:#22133d80!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid #c4b5fd66!important;box-shadow:0 8px 32px #0006,0 0 24px #8b5cf655,inset 0 1px 0 #ffffff33}
+.tile{transition:left 1.1s cubic-bezier(.2,.9,.25,1.15),top 1.1s cubic-bezier(.2,.9,.25,1.15),rotate 1.1s ease,opacity .5s}
+.wall .nums{transition:opacity .8s ease .35s}.wall.stack .nums{opacity:0;transition:none}
+.wall.stack .tile{left:20%!important;top:calc(50% - 60px)!important;rotate:-6deg!important}
+.wall.stack .tile:nth-of-type(2n){rotate:5deg!important}.wall.stack .tile:nth-of-type(3n){rotate:1deg!important}
+.wall .tile{width:60%;max-width:340px}
 </style><meta property="og:type" content="website"><meta property="og:url" content="https://dea-vert.vercel.app/">
 <meta property="og:site_name" content="Dea · Portfolio"><meta property="og:title" content="Dea | QA Tester and Moderator">
 <meta property="og:description" content="8.4B+ Roblox visits and 723K+ Discord members across the games I’ve worked on.">
@@ -141,4 +146,8 @@ const c=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
 const full=el.textContent,m=full.match(/^([\d.]+)(.*)$/);if(!m)return;const end=+m[1],dp=(m[1].split('.')[1]||'').length;let t0;
 const step=t=>{t0??=t;const k=Math.min((t-t0)/1800,1);el.textContent=k<1?(end*(1-(1-k)**3)).toFixed(dp)+m[2]:full;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.8});
 document.querySelectorAll('.nums .big').forEach(el=>c.observe(el))}
+</script><script>
+(()=>{const w=document.querySelector('.wall');if(!w||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+w.classList.add('stack');let t;
+new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.4){t??=setTimeout(()=>w.classList.remove('stack'),900)}else if(!e.isIntersecting){clearTimeout(t);t=undefined;w.classList.add('stack')}},{threshold:[0,.4]}).observe(w)})();
 </script></body></html>
