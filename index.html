@@ -55,6 +55,7 @@ h2,#contact>p,#servers h2{color:#fff}
 #mb[hidden]{display:none}#mb i{width:3px;height:17px;border-radius:3px;background:#fff;animation:eq .9s ease-in-out infinite alternate}
 #mb i:nth-child(2){animation-delay:-.6s}#mb i:nth-child(3){animation-delay:-.3s}#mb i:nth-child(4){animation-delay:-.75s}
 @keyframes eq{from{transform:scaleY(.25)}}#mb.off{filter:grayscale(.7);box-shadow:none}#mb.off i{animation:none;transform:scaleY(.2)}
+.rv{opacity:0;translate:0 40px;transition:opacity .7s ease,translate .7s ease}.rv.in{opacity:1;translate:0 0}
 </style></head><body>
 <button id="enter" onclick="this.remove()"><span class="big name">Dea</span><span>● tap anywhere to enter</span></button>
 <header class="hero"><p class="tag">SENIOR TESTER · TESTER · MODERATOR · SUPPORT STAFF</p><h1 class="name">Dea</h1><p><b>Roblox: @biochem1</b></p>
@@ -124,4 +125,8 @@ fetch('https://api.lanyard.rest/v1/users/1531540719276134492').then(r=>r.json())
 if(u.avatar)c.querySelector('img[alt$="avatar"]').src=`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith('a_')?'gif':'png'}?size=256`;
 c.querySelector('h3').textContent=u.global_name||u.display_name||u.username;
 c.querySelector('h3+p').textContent=u.username+' • she/her'}).catch(()=>{});
+</script><script>
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('section h2,.card,.nums>p,#about p,section:not(.wall):not(#servers)>p').forEach(el=>{el.classList.add('rv');o.observe(el)})}
 </script></body></html>
