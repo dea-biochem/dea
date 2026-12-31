@@ -110,26 +110,9 @@ const load=()=>fetch('https://discord.com/api/v10/invites/'+a.href.split('/').po
 load();setInterval(load,60000)});
 </script><button id="mb" hidden aria-label="Mute or unmute music"><i></i><i></i><i></i><i></i></button>
 <script>
-(()=>{
-// bpm, chords (MIDI notes), arpeggio order
-const T=[[72,[[57,60,64,71],[53,57,60,64],[48,55,59,64],[55,59,62,69]],[0,2,3,1,2,3,1,2]],
-[84,[[50,53,57,64],[46,50,57,62],[55,58,62,65],[45,52,55,61]],[3,1,2,0,3,2,1,2]],
-[96,[[52,55,59,66],[48,52,55,59],[57,60,64,67],[47,51,57,62]],[0,1,2,3,2,1,3,2]]];
-let n=0;try{n=(+localStorage.getItem('track')||0)%T.length;localStorage.setItem('track',(n+1)%T.length)}catch(e){}
-const [bpm,ch,arp]=T[n],beat=60/bpm;let c,out,next,bar=0,on=true;
-const note=(m,t,d,v,type,cut)=>{const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
-o.type=type;o.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.value=cut;
-g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(d/4,.4));g.gain.exponentialRampToValueAtTime(.001,t+d);
-o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+d)};
-const kick=t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);
-g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(out);o.start(t);o.stop(t+.3)};
-const tick=()=>{while(next<c.currentTime+1){const k=ch[bar++%4];
-k.forEach(m=>note(m,next,beat*4.2,.05,'sawtooth',900));note(k[0]-12,next,beat*4,.18,'sine',400);
-arp.forEach((i,j)=>note(k[i]+12,next+j*beat/2,beat*1.2,.07,'triangle',2200));
-if(bar>2){kick(next);kick(next+beat*2.5)}next+=beat*4}};
-document.getElementById('enter').addEventListener('click',()=>{c=new(window.AudioContext||window.webkitAudioContext)();
-out=c.createGain();out.gain.value=.7;out.connect(c.destination);next=c.currentTime+.1;mb.hidden=false;tick();setInterval(tick,250)});
-mb.onclick=()=>{on=!on;on?c.resume():c.suspend();mb.classList.toggle('off',!on)};
+(()=>{const au=new Audio('music.mp3');au.loop=true;au.volume=.6;
+document.getElementById('enter').addEventListener('click',()=>{mb.hidden=false;au.play().catch(()=>mb.classList.add('off'))});
+mb.onclick=()=>{if(au.paused){au.play();mb.classList.remove('off')}else{au.pause();mb.classList.add('off')}};
 })();
 </script><script>
 fetch('https://api.lanyard.rest/v1/users/1531540719276134492').then(r=>r.json()).then(j=>{if(!j.success)return;const u=j.data.discord_user,c=document.getElementById('contact');
