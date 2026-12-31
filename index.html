@@ -129,4 +129,10 @@ c.querySelector('h3+p').textContent=u.username+' • she/her'}).catch(()=>{});
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('section h2,.card,.nums>p,#about p,section:not(.wall):not(#servers)>p').forEach(el=>{el.classList.add('rv');o.observe(el)})}
+</script><script>
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const c=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;c.unobserve(el);
+const full=el.textContent,m=full.match(/^([\d.]+)(.*)$/);if(!m)return;const end=+m[1],dp=(m[1].split('.')[1]||'').length;let t0;
+const step=t=>{t0??=t;const k=Math.min((t-t0)/1800,1);el.textContent=k<1?(end*(1-(1-k)**3)).toFixed(dp)+m[2]:full;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.8});
+document.querySelectorAll('.nums .big').forEach(el=>c.observe(el))}
 </script></body></html>
